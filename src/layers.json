@@ -10905,7 +10905,8 @@
           "controlType": "STATE",
           "stateLabels": ["Self-love", "History", "Sea", "Stain"]
         }
-      ]
+      ],
+      "artist": "OSINACHI"
     },
     {
       "tokenId": "534",
@@ -10924,7 +10925,8 @@
           "controlType": "STATE",
           "stateLabels": ["The US", "The UK", "China", "India"]
         }
-      ]
+      ],
+      "artist": "OSINACHI"
     },
     {
       "tokenId": "535",
@@ -10948,7 +10950,8 @@
             "Silhouette"
           ]
         }
-      ]
+      ],
+      "artist": "OSINACHI"
     },
     {
       "tokenId": "536",
@@ -10967,7 +10970,8 @@
           "controlType": "STATE",
           "stateLabels": ["Water", "Earth", "Air", "Fire"]
         }
-      ]
+      ],
+      "artist": "OSINACHI"
     },
     {
       "tokenId": "537",
@@ -10986,7 +10990,8 @@
           "controlType": "STATE",
           "stateLabels": ["Crime Scene", "Caution", "Danger", "Warning"]
         }
-      ]
+      ],
+      "artist": "OSINACHI"
     },
     {
       "tokenId": "539",
@@ -11012,7 +11017,8 @@
           "label": "Puzzle9 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "540",
@@ -11038,7 +11044,8 @@
           "label": "Puzzle8 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "541",
@@ -11064,7 +11071,8 @@
           "label": "Puzzle7 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "542",
@@ -11090,7 +11098,8 @@
           "label": "Puzzle6 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "543",
@@ -11116,7 +11125,8 @@
           "label": "Puzzle5 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "544",
@@ -11142,7 +11152,8 @@
           "label": "Puzzle4 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "545",
@@ -11168,7 +11179,8 @@
           "label": "Puzzle3 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "546",
@@ -11194,7 +11206,8 @@
           "label": "Puzzle2 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "547",
@@ -11220,7 +11233,8 @@
           "label": "Puzzle1 (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "548",
@@ -11238,7 +11252,8 @@
           "label": "BackgroundColor (HUE)",
           "controlType": "HUE"
         }
-      ]
+      ],
+      "artist": "SHORTCUT"
     },
     {
       "tokenId": "550",
@@ -11257,7 +11272,8 @@
           "controlType": "STATE",
           "stateLabels": ["Patterned Lace", "Fabric", "Lace"]
         }
-      ]
+      ],
+      "artist": "CARLOS_MARCIAL"
     },
     {
       "tokenId": "551",
@@ -11280,7 +11296,8 @@
             "Wild Mushrooms"
           ]
         }
-      ]
+      ],
+      "artist": "CARLOS_MARCIAL"
     },
     {
       "tokenId": "552",
@@ -11303,7 +11320,8 @@
             "Iridescent Klein Bottle"
           ]
         }
-      ]
+      ],
+      "artist": "CARLOS_MARCIAL"
     },
     {
       "tokenId": "553",
@@ -11322,7 +11340,8 @@
           "controlType": "STATE",
           "stateLabels": ["Memory", "Capture", "Listen"]
         }
-      ]
+      ],
+      "artist": "CARLOS_MARCIAL"
     },
     {
       "tokenId": "554",
@@ -11341,7 +11360,8 @@
           "controlType": "STATE",
           "stateLabels": ["Tropical Fruits", "Citrus Fruits", "Avocados"]
         }
-      ]
+      ],
+      "artist": "CARLOS_MARCIAL"
     },
     {
       "tokenId": "556",
@@ -11360,7 +11380,8 @@
           "controlType": "STATE",
           "stateLabels": ["Green BG", "Orange BG", "Yellow BG", "Purple BG"]
         }
-      ]
+      ],
+      "artist": "Cartoon Advisory"
     },
     {
       "tokenId": "557",
@@ -11384,7 +11405,8 @@
             "Yellow Foundation"
           ]
         }
-      ]
+      ],
+      "artist": "Cartoon Advisory"
     },
     {
       "tokenId": "558",
@@ -11424,7 +11446,8 @@
             "Build5Yellow-GreenBodies"
           ]
         }
-      ]
+      ],
+      "artist": "Cartoon Advisory"
     },
     {
       "tokenId": "559",
@@ -11448,7 +11471,8 @@
             "Yellow Vines"
           ]
         }
-      ]
+      ],
+      "artist": "Cartoon Advisory"
     },
     {
       "tokenId": "1179",
@@ -11479,7 +11503,8 @@
             "Red Pad 501"
           ]
         }
-      ]
+      ],
+      "artist": "Bård Ionson"
     },
     {
       "tokenId": "1180",
@@ -11498,7 +11523,8 @@
           "controlType": "STATE",
           "stateLabels": ["Big Mouth", "Bug Gone", "Closed", "Small Mouth"]
         }
-      ]
+      ],
+      "artist": "Bård Ionson"
     },
     {
       "tokenId": "1181",
@@ -11524,7 +11550,8 @@
             "Tiny Small Mouth"
           ]
         }
-      ]
+      ],
+      "artist": "Bård Ionson"
     },
     {
       "tokenId": "1189",
@@ -11543,7 +11570,8 @@
           "controlType": "STATE",
           "stateLabels": ["Beldene", "Athshe", "Gde"]
         }
-      ]
+      ],
+      "artist": "Sparrow"
     },
     {
       "tokenId": "1190",
@@ -11562,7 +11590,8 @@
           "controlType": "STATE",
           "stateLabels": ["Hands", "Dragon vs Sea Serpent", "Northern Lights"]
         }
-      ]
+      ],
+      "artist": "Silje Thorn"
     },
     {
       "tokenId": "1191",
@@ -11581,7 +11610,8 @@
           "controlType": "STATE",
           "stateLabels": ["01_NORMAL", "02_NORMAL", "03_NORMAL"]
         }
-      ]
+      ],
+      "artist": "Surreal Serpentine"
     },
     {
       "tokenId": "1192",
@@ -11600,7 +11630,8 @@
           "controlType": "STATE",
           "stateLabels": ["The Look", "The Scene", "The Smile"]
         }
-      ]
+      ],
+      "artist": "Moxarra Gonzales"
     },
     {
       "tokenId": "1193",
@@ -11623,7 +11654,8 @@
             " Isis Unveilin"
           ]
         }
-      ]
+      ],
+      "artist": "FtrSaroth"
     },
     {
       "tokenId": "1194",
@@ -11642,7 +11674,8 @@
           "controlType": "STATE",
           "stateLabels": ["01_NORMAL", "02_NORMAL", "03_NORMAL"]
         }
-      ]
+      ],
+      "artist": "Loudsqueak"
     },
     {
       "tokenId": "1195",
@@ -11661,7 +11694,8 @@
           "controlType": "STATE",
           "stateLabels": ["Nachtamo", "Nachtamy", "Nachtamouille"]
         }
-      ]
+      ],
+      "artist": "Lapin Mignon"
     },
     {
       "tokenId": "1196",
@@ -11680,7 +11714,8 @@
           "controlType": "STATE",
           "stateLabels": ["Made By Humans", "Made By Satoshi", "Fear me Humans"]
         }
-      ]
+      ],
+      "artist": "Tom Abbink"
     },
     {
       "tokenId": "1197",
@@ -11703,7 +11738,8 @@
             "Drummer Troll #3"
           ]
         }
-      ]
+      ],
+      "artist": "Sarah Zucker"
     },
     {
       "tokenId": "1198",
@@ -11722,7 +11758,8 @@
           "controlType": "STATE",
           "stateLabels": ["01_NORMAL", "02_NORMAL", "03_NORMAL"]
         }
-      ]
+      ],
+      "artist": "Talos"
     },
     {
       "tokenId": "1199",
@@ -11741,7 +11778,8 @@
           "controlType": "STATE",
           "stateLabels": ["Allecto", "Megaera", "Tisiphone"]
         }
-      ]
+      ],
+      "artist": "Arvid Hjorth"
     },
     {
       "tokenId": "1200",
@@ -11760,7 +11798,8 @@
           "controlType": "STATE",
           "stateLabels": ["1", "2"]
         }
-      ]
+      ],
+      "artist": "Nika Danny"
     },
     {
       "tokenId": "1201",
@@ -11779,7 +11818,8 @@
           "controlType": "STATE",
           "stateLabels": ["Angel", "Devil"]
         }
-      ]
+      ],
+      "artist": "Shelly Soneja"
     },
     {
       "tokenId": "1202",
@@ -11798,7 +11838,8 @@
           "controlType": "STATE",
           "stateLabels": ["Alien #1", "Alien #2", "Alien #3"]
         }
-      ]
+      ],
+      "artist": "Becca Kennedy"
     },
     {
       "tokenId": "1203",
@@ -11817,7 +11858,8 @@
           "controlType": "STATE",
           "stateLabels": ["Cogitatio-Sapiens", "Wedgiewoman"]
         }
-      ]
+      ],
+      "artist": "The Guild NFT"
     },
     {
       "tokenId": "1204",
@@ -11836,7 +11878,8 @@
           "controlType": "STATE",
           "stateLabels": ["New Moon", "Abnormal", "Transparency", "New Normal"]
         }
-      ]
+      ],
+      "artist": "Rutger van der Tas"
     },
     {
       "tokenId": "1205",
@@ -11855,7 +11898,8 @@
           "controlType": "STATE",
           "stateLabels": ["Pop", "Reflection", "Observer"]
         }
-      ]
+      ],
+      "artist": "Legendary"
     },
     {
       "tokenId": "1206",
@@ -11879,7 +11923,8 @@
             "Very Ape"
           ]
         }
-      ]
+      ],
+      "artist": "The Guild NFT"
     },
     {
       "tokenId": "1207",
@@ -11898,7 +11943,8 @@
           "controlType": "STATE",
           "stateLabels": ["Wedgieman ", "Actio-Statim"]
         }
-      ]
+      ],
+      "artist": "The Guild NFT"
     },
     {
       "tokenId": "1208",
@@ -11917,7 +11963,8 @@
           "controlType": "STATE",
           "stateLabels": ["Warrior 1", "Warrior 2", "Warrior 3"]
         }
-      ]
+      ],
+      "artist": "Mehak Jain"
     },
     {
       "tokenId": "1209",
@@ -11936,7 +11983,8 @@
           "controlType": "STATE",
           "stateLabels": ["Angela Davis", "Rosa Parks", "Harriet Tubman"]
         }
-      ]
+      ],
+      "artist": "Airco Caravan"
     },
     {
       "tokenId": "1210",
@@ -11955,7 +12003,8 @@
           "controlType": "STATE",
           "stateLabels": ["1", "2", "3"]
         }
-      ]
+      ],
+      "artist": "pplpleasr"
     },
     {
       "tokenId": "1211",
@@ -11974,7 +12023,8 @@
           "controlType": "STATE",
           "stateLabels": ["Fab1", "Fab2", "Fab3"]
         }
-      ]
+      ],
+      "artist": "Fabin Rasheed"
     },
     {
       "tokenId": "1212",
@@ -11997,7 +12047,8 @@
             "Tomorrow's Daydream"
           ]
         }
-      ]
+      ],
+      "artist": "The Perfesser"
     },
     {
       "tokenId": "1213",
@@ -12016,7 +12067,8 @@
           "controlType": "STATE",
           "stateLabels": ["$GME", "Monsters", "Egg Layer"]
         }
-      ]
+      ],
+      "artist": "Stellabelle"
     },
     {
       "tokenId": "1214",
@@ -12049,7 +12101,8 @@
             "Dimension 2"
           ]
         }
-      ]
+      ],
+      "artist": "Matt Kane"
     },
     {
       "tokenId": "1215",
@@ -12068,7 +12121,8 @@
           "controlType": "STATE",
           "stateLabels": ["Clouds", "Lines"]
         }
-      ]
+      ],
+      "artist": "Coldie 3D"
     },
     {
       "tokenId": "1216",
@@ -12087,7 +12141,8 @@
           "controlType": "STATE",
           "stateLabels": ["Samuryze", "Sakura", "Unravelling"]
         }
-      ]
+      ],
+      "artist": "Shinji Akhirah"
     },
     {
       "tokenId": "1217",
@@ -12110,7 +12165,8 @@
             "Frisian Girl with Chicken"
           ]
         }
-      ]
+      ],
+      "artist": "Ytje Veenstra"
     },
     {
       "tokenId": "1218",
@@ -12129,7 +12185,8 @@
           "controlType": "STATE",
           "stateLabels": ["Urani Oni", "Lady Coq"]
         }
-      ]
+      ],
+      "artist": "Orabelart"
     },
     {
       "tokenId": "1219",
@@ -12148,7 +12205,8 @@
           "controlType": "STATE",
           "stateLabels": ["Harmony", "Tranquility", "Solace"]
         }
-      ]
+      ],
+      "artist": "Danil Pan"
     },
     {
       "tokenId": "1220",
@@ -12171,7 +12229,8 @@
             "Red Flower Treasure Vase"
           ]
         }
-      ]
+      ],
+      "artist": "Jetski"
     },
     {
       "tokenId": "1221",
@@ -12194,7 +12253,8 @@
             "Jo Strummer - the she-punk"
           ]
         }
-      ]
+      ],
+      "artist": "Angie Taylor"
     },
     {
       "tokenId": "1222",
@@ -12213,7 +12273,8 @@
           "controlType": "STATE",
           "stateLabels": ["Workwear", "Regal", "Tron"]
         }
-      ]
+      ],
+      "artist": "SamJ Studios"
     },
     {
       "tokenId": "1248",
