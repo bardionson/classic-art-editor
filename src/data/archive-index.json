@@ -301583,8 +301583,12 @@
       "link": null,
       "source": "Supplied project manifest",
       "identityStatus": "reported",
-      "metadataVerified": false,
-      "blueprintId": "61b690d87b62f606e2a1dc19"
+      "metadataVerified": true,
+      "blueprintId": "61b690d87b62f606e2a1dc19",
+      "metadataLocal": true,
+      "image": "ipfs://QmQ2Rabbg3Mw8H6vX5iMdCdVXcayTpoNskLYd4S6AEwtCw",
+      "imageSource": "Original metadata",
+      "collection": "Thousand Headers Coterie"
     },
     {
       "id": "cid:QmNwRGvKNiKsjwhYSjifa7x4hq6gEwFMnFHKf9wvqQxLQ2",

@@ -50,6 +50,22 @@ describe('Blueprint project discovery', () => {
       ),
     ).toBe(true);
   });
+  it('discovers Thousand Headers Coterie by its original collection title', () => {
+    const id = '61b690d87b62f606e2a1dc19';
+    const title = 'Thousand Headers Coterie';
+    const project = getBlueprintProject(id);
+    expect(project?.name).toBe(title);
+    expect(project?.cover.image).toBeTruthy();
+    expect(
+      browseBlueprintProjects(title).projects.map((entry) => entry.id),
+    ).toContain(id);
+    const results = searchArchive('Alotta Money ' + title, 'blueprints');
+    expect(results.total).toBe(project?.count);
+    expect(results.results[0]?.blueprintId).toBe(id);
+    expect(searchArchive('THC #0002', 'blueprints').results[0]?.tokenId).toBe(
+      '1292',
+    );
+  });
   it('finds artists without accent sensitivity and paginates projects without overlap', () => {
     expect(
       browseBlueprintProjects('Des Lucrece').projects.some(

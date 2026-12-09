@@ -1,6 +1,7 @@
 import { isArchiveVisible } from './archive-visibility';
 import snapshot from '@/data/archive-index.json';
 import { dreamRecorderRecords } from './dream-recorder';
+import blueprintCollectionNames from '@/data/blueprint-collection-names.json';
 import musicBlueprintCatalog from '@/data/music-blueprint-projects.json';
 import musicBlueprintMetadata from '@/data/music-blueprint-metadata.json';
 import { ipfsPath } from '@/utils/archive-media';
@@ -53,12 +54,24 @@ const normalize = (text: string) =>
 const musicProjects = new Map(
   musicBlueprintCatalog.projects.map((p) => [p.id, p]),
 );
+const collectionNames: Readonly<Record<string, string>> =
+  blueprintCollectionNames;
 const recoveredMetadata: Record<
   string,
   Partial<ArchiveRecord>
 > = musicBlueprintMetadata;
 const allRecords: ArchiveRecord[] = (snapshot.records as ArchiveRecord[])
   .map((record) => {
+    const collectionName = record.blueprintId
+      ? collectionNames[record.blueprintId]
+      : undefined;
+    if (
+      record.family === 'blueprints' &&
+      collectionName &&
+      !record.collection
+    ) {
+      record = { ...record, collection: collectionName };
+    }
     const project =
       record.family === 'blueprints' && record.blueprintId
         ? musicProjects.get(record.blueprintId)
