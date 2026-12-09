@@ -66,6 +66,32 @@ describe('Blueprint project discovery', () => {
       '1292',
     );
   });
+  it('includes all 1,000 Coterie editions and finds recovered artwork by contract and token', () => {
+    const id = '61b690d87b62f606e2a1dc19';
+    const contract = '0xc143bbfcdbdbed6d454803804752a064a622c1f3';
+    const page = searchArchive('', 'blueprints', 42, 'all', id);
+    expect(page.total).toBe(1000);
+    expect(page.totalPages).toBe(42);
+    expect(page.results).toHaveLength(16);
+    for (const [tokenId, name] of [
+      ['1436', 'THC #0145'],
+      ['2004', 'Just "i"'],
+      ['2288', 'THC #0997'],
+    ]) {
+      expect(
+        searchArchive(`${contract}:${tokenId}`, 'blueprints').results[0],
+      ).toMatchObject({
+        name,
+        blueprintId: id,
+        metadataLocal: true,
+        metadataVerified: true,
+        image: expect.stringMatching(/^ipfs:\/\//),
+      });
+    }
+    expect(
+      searchArchive(`${contract}:2290`, 'blueprints').results[0]?.blueprintId,
+    ).not.toBe(id);
+  });
   it('finds Blueprint projects and editions by names, handles and credited collaborators', () => {
     const coterieId = '61b690d87b62f606e2a1dc19';
     for (const query of ['Alotta Money', '@alottamoney']) {

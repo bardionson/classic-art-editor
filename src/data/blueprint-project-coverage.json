@@ -419,5 +419,12 @@
     "fromBlock": 14000000,
     "contractAddress": "0xa307918f201504f9d756913d81f7b78d58355700",
     "mintLogCount": 37
+  },
+  "61b690d87b62f606e2a1dc19": {
+    "checkedOn": "2026-12-09",
+    "throughBlock": 26595962,
+    "mintedCount": 1000,
+    "declaredEditionCount": 1000,
+    "evidenceUrl": "/archive/recovery/thousand-headers-coterie.json"
   }
 }
