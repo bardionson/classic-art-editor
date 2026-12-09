@@ -66,6 +66,37 @@ describe('Blueprint project discovery', () => {
       '1292',
     );
   });
+  it('finds Blueprint projects and editions by names, handles and credited collaborators', () => {
+    const coterieId = '61b690d87b62f606e2a1dc19';
+    for (const query of ['Alotta Money', '@alottamoney']) {
+      expect(
+        browseBlueprintProjects(query, 'largest', 1, 'blueprints').projects.map(
+          (p) => p.id,
+        ),
+      ).toContain(coterieId);
+      expect(
+        searchArchive(query, 'blueprints', 1, 'all', coterieId).total,
+      ).toBe(getBlueprintProject(coterieId)?.count);
+    }
+    const projectId = '631a241d6ec7383141d725e4';
+    expect(
+      browseBlueprintProjects(
+        'Genzo',
+        'largest',
+        1,
+        'music-blueprints',
+      ).projects.map((p) => p.id),
+    ).toContain(projectId);
+    expect(
+      searchArchive('Genzo Horizon', 'music-blueprints', 1, 'all', projectId)
+        .total,
+    ).toBeGreaterThan(0);
+    expect(
+      searchArchive('achilleas Save-As Guy', 'dynamic-blueprints').results.some(
+        (record) => record.artist === 'gremplin',
+      ),
+    ).toBe(true);
+  });
   it('finds artists without accent sensitivity and paginates projects without overlap', () => {
     expect(
       browseBlueprintProjects('Des Lucrece').projects.some(

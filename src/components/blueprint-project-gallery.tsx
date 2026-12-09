@@ -3,6 +3,8 @@ import Link from 'next/link';
 import musicBlueprintCatalog from '@/data/music-blueprint-projects.json';
 import ArchivePreview from '@/components/archive-preview';
 import ArchivePagination from '@/components/archive-pagination';
+import { normalizeArchiveSearch } from '@/utils/archive-search';
+import { blueprintArtistNames } from '@/utils/blueprint-artist-search';
 import { browseBlueprintProjects } from '@/utils/blueprint-projects';
 
 export default function BlueprintProjectGallery({
@@ -17,15 +19,15 @@ export default function BlueprintProjectGallery({
   family?: 'blueprints' | 'music-blueprints';
 }) {
   const result = browseBlueprintProjects(query, sort, page, family);
-  const previews = musicBlueprintCatalog.awaitingRecovery.filter((project) =>
-    query
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .every((term) =>
-        (project.name + ' ' + project.artist).toLowerCase().includes(term),
-      ),
-  );
+  const terms = normalizeArchiveSearch(query.slice(0, 300))
+    .split(' ')
+    .filter(Boolean);
+  const previews = musicBlueprintCatalog.awaitingRecovery.filter((project) => {
+    const searchText = normalizeArchiveSearch(
+      [project.name, ...blueprintArtistNames(project.artist)].join(' '),
+    );
+    return terms.every((term) => searchText.includes(term));
+  });
   const pathname = `/archive/${family}`;
   const title = family === 'music-blueprints' ? 'Music Blueprint' : 'Blueprint';
   return (
@@ -92,7 +94,7 @@ export default function BlueprintProjectGallery({
           </Link>
         </p>
       )}
-      {!result.total && (
+      {!result.total && !(family === 'music-blueprints' && previews.length) && (
         <p className="mb-6">
           No projects match this search. Try a project name or artist.
         </p>

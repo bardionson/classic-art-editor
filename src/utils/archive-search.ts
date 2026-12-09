@@ -4,6 +4,7 @@ import { dreamRecorderRecords } from './dream-recorder';
 import blueprintCollectionNames from '@/data/blueprint-collection-names.json';
 import musicBlueprintCatalog from '@/data/music-blueprint-projects.json';
 import musicBlueprintMetadata from '@/data/music-blueprint-metadata.json';
+import { blueprintArtistNames } from '@/utils/blueprint-artist-search';
 import { ipfsPath } from '@/utils/archive-media';
 
 export interface ArchiveRecord {
@@ -41,7 +42,7 @@ export function displayStatus(record: ArchiveRecord) {
 export function displayStatusLabel(status: string) {
   return displayStatuses.find((s) => s.id === status)?.label ?? '';
 }
-const normalize = (text: string) =>
+export const normalizeArchiveSearch = (text: string) =>
   text
     .normalize('NFKD')
     .replace(new RegExp('\\p{M}', 'gu'), '')
@@ -110,23 +111,31 @@ export function getBlueprintRecords() {
 export function getArchiveRecordByCid(cid: string) {
   return byCid.get(cid);
 }
-const prepared = records.map((record) => ({
-  record,
-  name: normalize(record.name),
-  artist: normalize(record.artist),
-  collection: normalize(record.collection ?? ''),
-  text: normalize(
-    [
-      record.name,
-      record.artist,
-      record.description,
-      record.collection,
-      record.slot,
-      record.blueprintId,
-    ].join(' '),
-  ),
-  imageCid: record.image ? ipfsPath(record.image)?.split('/')[0] : undefined,
-}));
+const prepared = records.map((record) => {
+  const credits = record.family.endsWith('blueprints')
+    ? blueprintArtistNames(record.artist, record.id)
+    : [record.artist];
+  const artists = Array.from(
+    new Set(credits.map(normalizeArchiveSearch).filter(Boolean)),
+  );
+  return {
+    record,
+    name: normalizeArchiveSearch(record.name),
+    artists,
+    collection: normalizeArchiveSearch(record.collection ?? ''),
+    text: normalizeArchiveSearch(
+      [
+        record.name,
+        ...artists,
+        record.description,
+        record.collection,
+        record.slot,
+        record.blueprintId,
+      ].join(' '),
+    ),
+    imageCid: record.image ? ipfsPath(record.image)?.split('/')[0] : undefined,
+  };
+});
 const contracts = {
   v1: '0x6c424c25e9f1fff9642cb5b7750b0db7312c29ad',
   v2: '0xb6dae651468e9593e4581705a09c10a76ac1e0c8',
@@ -148,7 +157,7 @@ export function searchArchive(
   blueprintId?: string,
 ) {
   const raw = query.trim().slice(0, 300);
-  const q = normalize(raw);
+  const q = normalizeArchiveSearch(raw);
   const lower = raw.toLowerCase();
   const route = lower.match(
     /^(?:https?:\/\/(?:www\.)?async\.art)?\/(v[12])\/(\d+)\/?(?:[?#].*)?$/,
@@ -175,7 +184,7 @@ export function searchArchive(
     )?.[1] ?? ipfsPath(raw)?.split('/')[0];
   const terms = q.split(' ').filter(Boolean);
   const hits = prepared.flatMap(
-    ({ record, name, artist, collection, text, imageCid }) => {
+    ({ record, name, artists, collection, text, imageCid }) => {
       let score = 0;
       if (cid) {
         if (record.cid !== cid && imageCid !== cid) return [];
@@ -197,11 +206,17 @@ export function searchArchive(
       } else if (q) {
         if (name === q) score = 90;
         else if (collection === q) score = 88;
-        else if (artist === q) score = 85;
+        else if (artists.includes(q)) score = 85;
         else if (name.includes(q)) score = 70;
         else if (collection.includes(q)) score = 68;
-        else if (artist.includes(q)) score = 65;
-        else if (terms.every((term) => (name + ' ' + artist).includes(term)))
+        else if (artists.some((artist) => artist.includes(q))) score = 65;
+        else if (
+          terms.every(
+            (term) =>
+              name.includes(term) ||
+              artists.some((artist) => artist.includes(term)),
+          )
+        )
           score = 50;
         else if (terms.every((term) => text.includes(term))) score = 10;
         else return [];

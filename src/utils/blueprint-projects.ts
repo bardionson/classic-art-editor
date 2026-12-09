@@ -1,7 +1,9 @@
 import musicMediaGaps from '@/data/music-blueprint-media-gaps.json';
 import musicBlueprintCatalog from '@/data/music-blueprint-projects.json';
+import { blueprintArtistNames } from '@/utils/blueprint-artist-search';
 import {
   getBlueprintRecords,
+  normalizeArchiveSearch,
   type ArchiveRecord,
 } from '@/utils/archive-search';
 
@@ -66,8 +68,17 @@ export function groupBlueprintProjects(records: ArchiveRecord[]) {
           r.animationUrl && !(musicMediaGaps as Record<string, unknown>)[r.cid],
       ),
       cover: ordered.find((r) => r.image) ?? ordered[0],
-      searchText: text(
-        [name, id, ...artists, ...editions.map((r) => r.name)].join(' '),
+      searchText: normalizeArchiveSearch(
+        [
+          name,
+          id,
+          ...Array.from(
+            new Set(
+              editions.flatMap((r) => blueprintArtistNames(r.artist, r.id)),
+            ),
+          ),
+          ...editions.map((r) => r.name),
+        ].join(' '),
       ),
     };
   });
@@ -82,7 +93,9 @@ export function browseBlueprintProjects(
   page = 1,
   family = 'all',
 ) {
-  const terms = text(query.slice(0, 300)).split(/\s+/).filter(Boolean);
+  const terms = normalizeArchiveSearch(query.slice(0, 300))
+    .split(' ')
+    .filter(Boolean);
   const familyProjects = projects.filter(
     (p) => family === 'all' || p.family === family,
   );

@@ -9,6 +9,7 @@ import {
   displayStatuses,
   searchArchive,
 } from '@/utils/archive-search';
+import { browseBlueprintProjects } from '@/utils/blueprint-projects';
 import { archiveFamilies, familyTitle } from '@/utils/archive-families';
 
 export const metadata: Metadata = { title: 'Search the archive | Async Art' };
@@ -39,6 +40,13 @@ export default async function SearchPage(props: {
     Number(first(searchParams.page)) || 1,
     status,
   );
+  const matchingProjects =
+    query.trim() && ['all', 'blueprints', 'music-blueprints'].includes(family)
+      ? browseBlueprintProjects(query, 'largest', 1, family).projects.slice(
+          0,
+          6,
+        )
+      : [];
   const pageLink = (page: number) =>
     '/search?' +
     new URLSearchParams({ q: query, family, status, page: String(page) });
@@ -78,6 +86,42 @@ export default async function SearchPage(props: {
           >
             See all matching artist profiles →
           </Link>
+        </section>
+      )}
+      {matchingProjects.length > 0 && (
+        <section
+          aria-label="Matching Blueprint projects"
+          className="mt-6 p-5 rounded-xl border border-border"
+        >
+          <h2 className="font-semibold mb-3">Blueprint projects</h2>
+          <ul className="space-y-2">
+            {matchingProjects.map((project) => (
+              <li key={project.id}>
+                <Link
+                  href={`/archive/blueprints/project/${project.id}`}
+                  className="text-accent underline"
+                >
+                  {project.name}
+                </Link>{' '}
+                <span className="text-sm text-text-muted">
+                  {project.artists.join(', ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-4 mt-3 text-sm">
+            {['blueprints', 'music-blueprints']
+              .filter((id) => family === 'all' || id === family)
+              .map((id) => (
+                <Link
+                  key={id}
+                  href={`/archive/${id}?${new URLSearchParams({ q: query })}`}
+                  className="text-accent underline"
+                >
+                  Browse matching {familyTitle(id)}
+                </Link>
+              ))}
+          </div>
         </section>
       )}
       {query && (
