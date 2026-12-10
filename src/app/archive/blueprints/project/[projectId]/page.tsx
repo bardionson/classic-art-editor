@@ -1,5 +1,6 @@
 import DreamRecorderCredit from '@/components/dream-recorder-credit';
 import { dreamRecorder } from '@/utils/dream-recorder';
+import sageAnomalyVideos from '@/data/sage-anomaly-videos.json';
 import projectCoverage from '@/data/blueprint-project-coverage.json';
 import Link from 'next/link';
 import ArtistCredit from '@/components/artist-credit';
@@ -88,6 +89,25 @@ export default async function BlueprintProjectPage(props: {
         )}
         Each Blueprint edition is fixed once minted.
       </p>
+      {project.id === '623004fd64432b9d749651cc' && (
+        <section className="mb-6" aria-labelledby="legendary-editions">
+          <h2 id="legendary-editions" className="font-semibold mb-2">
+            Legendary video editions
+          </h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {Object.entries(sageAnomalyVideos).map(([cid, video]) => (
+              <li key={cid}>
+                <Link
+                  className="text-accent underline"
+                  href={`/archive/metadata/${cid}`}
+                >
+                  {video.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {project.id === dreamRecorder.projectId && (
         <>
           <p className="text-text-muted">

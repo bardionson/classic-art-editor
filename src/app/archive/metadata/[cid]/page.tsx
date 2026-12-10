@@ -1,3 +1,4 @@
+import { imageCandidates } from '@/utils/archive-media';
 import { IPFS_PATH_GATEWAYS } from '@/utils/ipfs-gateways';
 import Link from 'next/link';
 import ArtistCredit from '@/components/artist-credit';
@@ -8,6 +9,7 @@ import DynamicExpansionPreview from '@/components/dynamic-expansion-preview';
 import BlueprintPlayer from '@/components/blueprint-player';
 import { getArchiveRecordByCid } from '@/utils/archive-search';
 import projectPreviews from '@/data/music-blueprint-project-previews.json';
+import sageAnomalyVideos from '@/data/sage-anomaly-videos.json';
 import musicMediaGaps from '@/data/music-blueprint-media-gaps.json';
 import { familyTitle } from '@/utils/archive-families';
 
@@ -34,6 +36,8 @@ export default async function MetadataArtworkPage(props: {
   const mediaGap = (
     musicMediaGaps as Record<string, { status: string; message: string }>
   )[record.cid];
+  const recoveredVideo =
+    sageAnomalyVideos[record.cid as keyof typeof sageAnomalyVideos];
   const Preview =
     record.family === 'dynamic-blueprints'
       ? DynamicExpansionPreview
@@ -103,8 +107,32 @@ export default async function MetadataArtworkPage(props: {
           <p>{mediaGap.message}</p>
         </aside>
       )}
-      {(projectPreview || record.family === 'music-blueprints') &&
-      (!mediaGap || mediaGap.status === 'gateway-unavailable') ? (
+      {recoveredVideo ? (
+        <section aria-label="Legendary edition video">
+          <video
+            aria-label={record.name}
+            src={recoveredVideo.src}
+            poster={imageCandidates(record.image)[0]}
+            controls
+            playsInline
+            loop
+            preload="metadata"
+            className="mx-auto max-h-[75vh] w-full rounded-lg bg-black"
+          />
+          <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            <a className="text-accent underline" href={recoveredVideo.src}>
+              Open preserved video
+            </a>
+            <a
+              className="text-accent underline"
+              href={recoveredVideo.sourceUrl}
+            >
+              Historical video capture
+            </a>
+          </div>
+        </section>
+      ) : (projectPreview || record.family === 'music-blueprints') &&
+        (!mediaGap || mediaGap.status === 'gateway-unavailable') ? (
         <BlueprintPlayer
           key={record.cid}
           name={record.name}
@@ -123,13 +151,15 @@ export default async function MetadataArtworkPage(props: {
         />
       )}
       <p className="text-sm text-text-muted my-6">
-        {projectPreview
-          ? 'Artwork and preview audio from the original project files.'
-          : ['blueprints', 'music-blueprints'].includes(record.family)
-            ? 'Artwork from the edition’s original metadata. Blueprint editions are fixed once minted.'
-            : record.family === 'dynamic-blueprints'
-              ? 'Original expansion item media. The changing core composition is still being restored.'
-              : 'Artwork media from the original metadata.'}
+        {recoveredVideo
+          ? 'Video preserved from a historical capture of the edition’s original asset.'
+          : projectPreview
+            ? 'Artwork and preview audio from the original project files.'
+            : ['blueprints', 'music-blueprints'].includes(record.family)
+              ? 'Artwork from the edition’s original metadata. Blueprint editions are fixed once minted.'
+              : record.family === 'dynamic-blueprints'
+                ? 'Original expansion item media. The changing core composition is still being restored.'
+                : 'Artwork media from the original metadata.'}
       </p>
       {record.description && (
         <p className="whitespace-pre-line mb-6">{record.description}</p>
